@@ -1,0 +1,1839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI in Engineering Labs — AUS College of Engineering</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <!-- QRCode.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            aus: {
+              maroon: '#8C1D28',
+              dark: '#6E141E',
+              gold: '#C59B27',
+              goldLight: '#FBF5E3',
+            },
+            accent: {
+              indigo: '#4F46E5',
+              indigoDark: '#4338CA',
+              teal: '#0D9488',
+              sky: '#0284C7',
+              amber: '#D97706',
+              rose: '#E11D48',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-image:
+        linear-gradient(135deg, rgba(248, 250, 252, 0.90), rgba(241, 245, 249, 0.94)),
+        url('background.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      background-repeat: no-repeat;
+      color: #0f172a;
+    }
+
+    .card-white {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 8px 24px -6px rgba(15, 23, 42, 0.06), 0 2px 6px -1px rgba(15, 23, 42, 0.03);
+    }
+
+    .card-highlight {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.97) 0%, rgba(251, 245, 227, 0.85) 100%);
+      backdrop-filter: blur(10px);
+      border: 1px solid #edd9a3;
+      box-shadow: 0 8px 24px -6px rgba(140, 29, 40, 0.08);
+    }
+
+    .card-slido-hero {
+      background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 38%, #EC4899 72%, #F59E0B 100%);
+      box-shadow: 0 12px 32px -8px rgba(79, 70, 229, 0.35);
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #4F46E5;
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(79, 70, 229, 0.45);
+      cursor: pointer;
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #4F46E5;
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(79, 70, 229, 0.45);
+      cursor: pointer;
+    }
+
+    .chip-check:checked + label {
+      background: #EEF2FF;
+      border-color: #4F46E5;
+      color: #3730A3;
+      box-shadow: 0 2px 8px rgba(79, 70, 229, 0.14);
+    }
+
+    .slido-chip:checked + label {
+      background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%);
+      border-color: #4F46E5;
+      color: #ffffff;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 14px -4px rgba(79, 70, 229, 0.4);
+    }
+
+    .stage-radio:checked + label {
+      border-color: #7C3AED;
+      background: linear-gradient(135deg, #F5F3FF 0%, #FDF2F8 100%);
+      box-shadow: 0 6px 16px -4px rgba(124, 58, 237, 0.25);
+      transform: translateY(-2px);
+    }
+
+    .stance-radio:checked + label {
+      border-color: #0D9488;
+      background: linear-gradient(135deg, #F0FDFA 0%, #EEF2FF 100%);
+      box-shadow: 0 6px 16px -4px rgba(13, 148, 136, 0.28);
+      transform: translateY(-2px);
+    }
+
+    .persona-radio:checked + label {
+      background: linear-gradient(135deg, #EEF2FF 0%, #F0FDFA 100%);
+      border-color: #4F46E5;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.15);
+    }
+
+    .rate-pill.active {
+      background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%);
+      color: #ffffff;
+      border-color: transparent;
+      transform: scale(1.06);
+      box-shadow: 0 4px 10px -2px rgba(79, 70, 229, 0.45);
+    }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #4F46E5; }
+
+    @media print {
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-indigo-600 selection:text-white">
+
+  <!-- Sticky Glass Header -->
+  <header class="bg-white/95 backdrop-blur-md border-b border-slate-200 sticky top-0 z-40 shadow-sm no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <!-- AUS Logo & Title -->
+      <div class="flex items-center space-x-3.5 min-w-0">
+        <div class="w-12 h-12 rounded-xl overflow-hidden shadow-md bg-gradient-to-br from-aus-maroon to-aus-dark p-0.5 flex items-center justify-center shrink-0">
+          <img src="logo1.jpg" alt="AUS CEN Logo"
+               class="w-full h-full object-cover rounded-[10px] bg-white"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <span class="hidden w-full h-full rounded-[10px] bg-aus-maroon text-white font-extrabold text-[11px] leading-tight items-center justify-center text-center tracking-tight">
+            AUS<br/>CEN
+          </span>
+        </div>
+        <div class="min-w-0">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-aus-maroon block truncate">
+            American University of Sharjah – College of Engineering
+          </span>
+          <h1 class="text-base sm:text-lg font-extrabold text-slate-900 leading-tight truncate">
+            AI in Engineering Labs
+          </h1>
+          <p class="text-[11px] text-slate-500 font-medium hidden sm:block truncate">
+            Live QR Survey, Instructor Feedback &amp; Student Support Pulse
+          </p>
+        </div>
+      </div>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center space-x-1 bg-slate-100/90 p-1.5 rounded-xl border border-slate-200">
+        <button onclick="switchTab('survey')" id="tab-btn-survey"
+                class="px-3.5 py-2 text-xs font-semibold rounded-lg bg-indigo-600 text-white shadow-sm transition-all">
+          <i class="fa-solid fa-clipboard-question mr-1.5"></i>Part 1: Lab Prep
+        </button>
+        <button onclick="switchTab('students')" id="tab-btn-students"
+                class="px-3.5 py-2 text-xs font-semibold rounded-lg text-slate-600 hover:text-fuchsia-700 hover:bg-white transition-all">
+          <i class="fa-solid fa-user-graduate mr-1.5 text-fuchsia-600"></i>Part 2: Students
+        </button>
+        <button onclick="switchTab('live')" id="tab-btn-live"
+                class="px-3.5 py-2 text-xs font-semibold rounded-lg text-slate-600 hover:text-indigo-700 hover:bg-white transition-all">
+          <i class="fa-solid fa-chart-column mr-1.5 text-teal-600"></i>Live Results &amp; QR
+        </button>
+        <button onclick="switchTab('manage')" id="tab-btn-manage"
+                class="px-3.5 py-2 text-xs font-semibold rounded-lg text-slate-600 hover:text-indigo-700 hover:bg-white transition-all">
+          <i class="fa-solid fa-sliders mr-1.5 text-amber-600"></i>Manage
+        </button>
+      </nav>
+
+      <!-- Hidden Cloud Sync Status & Mobile Menu -->
+      <div class="flex items-center space-x-2">
+        <button onclick="openSyncModal()" id="sync-status-btn" class="hidden">
+          <span id="sync-dot" class="w-2 h-2 rounded-full bg-amber-500"></span>
+          <span id="sync-label">Local Demo</span>
+        </button>
+        <button id="mobile-menu-btn" class="md:hidden p-2 text-slate-600 hover:text-indigo-700 focus:outline-none">
+          <i class="fa-solid fa-bars text-xl"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white/95 backdrop-blur-md border-b border-slate-200 px-4 py-3 space-y-1.5">
+      <button onclick="switchTab('survey'); toggleMobileMenu();" class="w-full text-left px-3 py-2 rounded-lg text-sm font-semibold text-white bg-indigo-600">
+        <i class="fa-solid fa-clipboard-question mr-2"></i>Part 1: Lab Prep Survey
+      </button>
+      <button onclick="switchTab('students'); toggleMobileMenu();" class="w-full text-left px-3 py-2 rounded-lg text-sm font-semibold text-fuchsia-700 bg-fuchsia-50 hover:bg-fuchsia-100">
+        <i class="fa-solid fa-user-graduate mr-2 text-fuchsia-600"></i>Part 2: Supporting Students
+      </button>
+      <button onclick="switchTab('live'); toggleMobileMenu();" class="w-full text-left px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-100">
+        <i class="fa-solid fa-chart-column mr-2 text-teal-600"></i>Live Results &amp; QR
+      </button>
+      <button onclick="switchTab('manage'); toggleMobileMenu();" class="w-full text-left px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-100">
+        <i class="fa-solid fa-sliders mr-2 text-amber-600"></i>Manage Questions
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-7">
+
+    <!-- ========================================================= -->
+    <!-- TAB 1: PART 1 SURVEY (LAB PREP)                           -->
+    <!-- ========================================================= -->
+    <section id="view-survey" class="space-y-6">
+
+      <!-- Intro Banner -->
+      <div class="card-highlight rounded-2xl p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div>
+            <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-aus-maroon/10 text-aus-maroon mb-2">
+              <i class="fa-solid fa-sparkles"></i> Part 1 • Lab Instructor Pulse
+            </span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">AI in Engineering Labs</h2>
+            <p class="text-sm text-slate-600 mt-1 max-w-2xl">
+              Help us understand your lab teaching challenges, how you and your students are using AI, and what support would help you most. Please do not include personal names or confidential info in comments.
+            </p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <span class="text-xs font-semibold text-slate-500">Step</span>
+            <div class="flex gap-1.5" id="survey-step-pills">
+              <button type="button" onclick="goToSurveyStep(1)" class="step-pill w-8 h-8 rounded-lg text-xs font-bold bg-indigo-600 text-white shadow-sm">1</button>
+              <button type="button" onclick="goToSurveyStep(2)" class="step-pill w-8 h-8 rounded-lg text-xs font-bold bg-slate-200 text-slate-600">2</button>
+              <button type="button" onclick="goToSurveyStep(3)" class="step-pill w-8 h-8 rounded-lg text-xs font-bold bg-slate-200 text-slate-600">3</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Survey Form -->
+      <form id="survey-form" onsubmit="submitSurvey(event)" class="space-y-6">
+
+        <!-- SECTION 1: Instructor Profile & AI Persona -->
+        <div id="survey-step-1" class="space-y-6">
+          <div class="card-white rounded-2xl p-6 space-y-5">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold text-sm shadow-sm">1</div>
+                <div>
+                  <h3 class="text-lg font-bold text-slate-900">Instructor Profile &amp; AI Persona</h3>
+                  <p class="text-xs text-slate-500">Tell us about your department and current AI toolkit.</p>
+                </div>
+              </div>
+              <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700">Section 1 of 3</span>
+            </div>
+
+            <!-- Warm-up: AI-Generated Questions -->
+            <div id="warmup-container" class="bg-sky-50/70 border border-sky-200 rounded-xl p-4 space-y-3"></div>
+
+            <!-- Department Dropdown -->
+            <div>
+              <label class="block text-sm font-bold text-slate-800 mb-2">
+                Department (AUS College of Engineering) <span class="text-rose-600">*</span>
+              </label>
+              <select id="q-department" required
+                      class="w-full sm:max-w-md bg-white border border-slate-300 rounded-xl px-4 py-2.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition">
+              </select>
+            </div>
+
+            <!-- AI Tools Multi-Select -->
+            <div>
+              <label class="block text-sm font-bold text-slate-800 mb-2">
+                What AI tools are you currently using? <span class="text-xs font-normal text-slate-500">(Select all that apply)</span>
+              </label>
+              <div id="q-tools-container" class="flex flex-wrap gap-2.5"></div>
+              <div class="mt-3">
+                <input type="text" id="q-tools-other" placeholder="Other tool(s)..."
+                       class="w-full sm:max-w-sm bg-white border border-slate-300 rounded-xl px-3.5 py-2 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              </div>
+            </div>
+
+            <!-- AI Lab Persona -->
+            <div>
+              <label class="block text-sm font-bold text-slate-800 mb-2.5">
+                Pick your AI Lab Persona <span class="text-rose-600">*</span>
+              </label>
+              <div id="q-personas-container" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+            </div>
+
+            <div class="flex justify-end pt-2">
+              <button type="button" onclick="goToSurveyStep(2)"
+                      class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm transition inline-flex items-center gap-2">
+                Next: Lab Prep Pain Points <i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 2: Lab Preparation Pain Points -->
+        <div id="survey-step-2" class="hidden space-y-6">
+          <div class="card-white rounded-2xl p-6 space-y-5">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-teal-600 text-white flex items-center justify-center font-bold text-sm shadow-sm">2</div>
+                <div>
+                  <h3 class="text-lg font-bold text-slate-900">Lab Preparation Pain Points</h3>
+                  <p class="text-xs text-slate-500">Rate difficulty (1 = Easy / No issue, 5 = Major pain point) and mark where you've tried AI.</p>
+                </div>
+              </div>
+              <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-teal-50 text-teal-700">Section 2 of 3</span>
+            </div>
+
+            <div id="q-tasks-container" class="space-y-3"></div>
+
+            <div class="flex items-center justify-between pt-3">
+              <button type="button" onclick="goToSurveyStep(1)"
+                      class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold transition inline-flex items-center gap-2">
+                <i class="fa-solid fa-arrow-left"></i> Back
+              </button>
+              <button type="button" onclick="goToSurveyStep(3)"
+                      class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm transition inline-flex items-center gap-2">
+                Next: Views &amp; Support <i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 3: Views on AI, Support & Ideas -->
+        <div id="survey-step-3" class="hidden space-y-6">
+          <div class="card-white rounded-2xl p-6 space-y-6">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-amber-600 text-white flex items-center justify-center font-bold text-sm shadow-sm">3</div>
+                <div>
+                  <h3 class="text-lg font-bold text-slate-900">Views on AI, Support &amp; Ideas</h3>
+                  <p class="text-xs text-slate-500">1 = Strongly Disagree, 5 = Strongly Agree — plus your suggestions.</p>
+                </div>
+              </div>
+              <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-amber-50 text-amber-700">Section 3 of 3</span>
+            </div>
+
+            <!-- Agreement Sliders -->
+            <div id="q-agreements-container" class="space-y-4"></div>
+
+            <!-- Support Needed -->
+            <div>
+              <label class="block text-sm font-bold text-slate-800 mb-2">
+                What support would help you most? <span class="text-xs font-normal text-slate-500">(Select all that apply)</span>
+              </label>
+              <div id="q-support-container" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+              <div class="mt-3">
+                <input type="text" id="q-support-other" placeholder="Other support you need..."
+                       class="w-full sm:max-w-md bg-white border border-slate-300 rounded-xl px-3.5 py-2 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              </div>
+            </div>
+
+            <!-- Word Cloud Keyword Input -->
+            <div>
+              <label class="block text-sm font-bold text-slate-800 mb-1.5">
+                One thing you wish AI could completely automate in your lab <span class="text-xs font-normal text-slate-500">(1–3 keywords for the live Word Cloud)</span>
+              </label>
+              <input type="text" id="q-automate-keyword" placeholder="e.g., Grading, Pre-lab quizzes, Safety checklists, Datasets"
+                     class="w-full bg-white border border-slate-300 rounded-xl px-4 py-2.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+
+            <!-- Open Comments / Ideas -->
+            <div>
+              <label class="block text-sm font-bold text-slate-800 mb-1.5">
+                Ideas for lab preparation, challenges, or additional comments
+              </label>
+              <textarea id="q-comments" rows="3" placeholder="Share any ideas, concerns, or examples of how you'd like to integrate AI..."
+                        class="w-full bg-white border border-slate-300 rounded-xl px-4 py-2.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+            </div>
+
+            <div class="flex items-center justify-between pt-3">
+              <button type="button" onclick="goToSurveyStep(2)"
+                      class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold transition inline-flex items-center gap-2">
+                <i class="fa-solid fa-arrow-left"></i> Back
+              </button>
+              <button type="submit"
+                      class="px-6 py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-teal-600 hover:from-indigo-700 hover:to-teal-700 text-white text-sm font-bold shadow-md transition inline-flex items-center gap-2">
+                <i class="fa-solid fa-paper-plane"></i> Submit Part 1
+              </button>
+            </div>
+          </div>
+        </div>
+      </form>
+
+      <!-- Thank You Screen -->
+      <div id="survey-thankyou" class="hidden card-white rounded-2xl p-10 text-center space-y-4">
+        <div class="w-16 h-16 mx-auto rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center text-3xl shadow-sm">
+          <i class="fa-solid fa-circle-check"></i>
+        </div>
+        <h3 class="text-2xl font-extrabold text-slate-900">Thank you for sharing your feedback!</h3>
+        <p class="text-sm text-slate-600 max-w-md mx-auto">
+          Your Part 1 response has been recorded. Ready for Part 2? Vote on how AI can support students across every lab stage!
+        </p>
+        <div class="flex flex-wrap justify-center gap-3 pt-2">
+          <button onclick="switchTab('students')" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-fuchsia-600 to-indigo-600 hover:opacity-95 text-white text-sm font-semibold shadow-sm transition">
+            <i class="fa-solid fa-user-graduate mr-1.5"></i>Go to Part 2: Students
+          </button>
+          <button onclick="switchTab('live')" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm transition">
+            <i class="fa-solid fa-chart-column mr-1.5"></i>View Live Results
+          </button>
+          <button onclick="resetSurveyForm()" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold transition">
+            Submit Another
+          </button>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 2: PART 2 SURVEY (SUPPORTING STUDENTS - SLIDO STYLE)  -->
+    <!-- ========================================================= -->
+    <section id="view-students" class="hidden space-y-6">
+
+      <!-- Vibrant Slido-Style Hero Banner -->
+      <div class="card-slido-hero rounded-3xl p-6 sm:p-8 text-white relative overflow-hidden">
+        <div class="relative z-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div class="space-y-1.5">
+            <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-white/20 backdrop-blur-sm border border-white/30">
+              <i class="fa-solid fa-bolt text-amber-300"></i> Part 2 • Interactive Live Poll
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Supporting Students with AI in Labs</h2>
+            <p class="text-sm text-white/90 max-w-2xl">
+              From pre-lab simulations to report feedback — tap your picks to shape how AUS CEN brings AI into every stage of the student lab journey.
+            </p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0 bg-white/15 backdrop-blur-md px-3.5 py-2 rounded-2xl border border-white/25">
+            <span class="text-xs font-bold text-white/90">Step</span>
+            <div class="flex gap-1.5" id="s2-step-pills">
+              <button type="button" onclick="goToS2Step(1)" class="s2-step-pill w-8 h-8 rounded-xl text-xs font-extrabold bg-white text-indigo-700 shadow-sm">1</button>
+              <button type="button" onclick="goToS2Step(2)" class="s2-step-pill w-8 h-8 rounded-xl text-xs font-extrabold bg-white/25 text-white">2</button>
+              <button type="button" onclick="goToS2Step(3)" class="s2-step-pill w-8 h-8 rounded-xl text-xs font-extrabold bg-white/25 text-white">3</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Part 2 Form -->
+      <form id="s2-form" onsubmit="submitS2(event)" class="space-y-6">
+
+        <!-- S2 STEP 1: Lab Stage Priority & Ready-Made Tools -->
+        <div id="s2-step-1" class="space-y-6">
+          <div class="card-white rounded-3xl p-6 sm:p-7 space-y-6 border-t-4 border-t-indigo-500">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-indigo-500 to-fuchsia-600 text-white flex items-center justify-center font-extrabold text-sm shadow-md">1</div>
+                <div>
+                  <h3 class="text-lg font-extrabold text-slate-900">Where Do Students Need AI Most?</h3>
+                  <p class="text-xs text-slate-500">Pick your department, biggest priority stage, and tools you already know.</p>
+                </div>
+              </div>
+              <span class="text-[11px] font-bold px-3 py-1 rounded-full bg-fuchsia-50 text-fuchsia-700 border border-fuchsia-200">Step 1 of 3</span>
+            </div>
+
+            <!-- Department -->
+            <div>
+              <label class="block text-sm font-bold text-slate-800 mb-2">
+                Department (AUS College of Engineering) <span class="text-rose-600">*</span>
+              </label>
+              <select id="s2-department" required
+                      class="w-full sm:max-w-md bg-white border-2 border-slate-200 rounded-2xl px-4 py-3 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-fuchsia-500 focus:border-fuchsia-500 transition">
+              </select>
+            </div>
+
+            <!-- Priority Lab Stage (Colorful Big Cards) -->
+            <div>
+              <label class="block text-sm font-bold text-slate-800 mb-3">
+                Which lab stage would benefit MOST from AI student support? <span class="text-rose-600">*</span>
+              </label>
+              <div id="s2-stages-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+            </div>
+
+            <!-- Ready-Made Tools Multi-select -->
+            <div>
+              <label class="block text-sm font-bold text-slate-800 mb-2.5">
+                Which ready-made solutions have you used or want to explore? <span class="text-xs font-normal text-slate-500">(Tap all that apply)</span>
+              </label>
+              <div id="s2-tools-container" class="flex flex-wrap gap-2.5"></div>
+            </div>
+
+            <div class="flex justify-end pt-2">
+              <button type="button" onclick="goToS2Step(2)"
+                      class="px-6 py-3 rounded-2xl bg-gradient-to-r from-indigo-600 via-purple-600 to-fuchsia-600 hover:opacity-95 text-white text-sm font-extrabold shadow-lg transition inline-flex items-center gap-2">
+                Next: Rate the 7 AI Applications <i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- S2 STEP 2: Rate All 7 Student-Support AI Applications -->
+        <div id="s2-step-2" class="hidden space-y-6">
+          <div class="card-white rounded-3xl p-6 sm:p-7 space-y-5 border-t-4 border-t-teal-500">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-teal-500 to-sky-600 text-white flex items-center justify-center font-extrabold text-sm shadow-md">2</div>
+                <div>
+                  <h3 class="text-lg font-extrabold text-slate-900">Rate Each AI Application for Students</h3>
+                  <p class="text-xs text-slate-500">Tap <strong>1</strong> (Low impact) to <strong>5</strong> (Game-changer!), and toggle if you'd pilot it.</p>
+                </div>
+              </div>
+              <span class="text-[11px] font-bold px-3 py-1 rounded-full bg-teal-50 text-teal-700 border border-teal-200">Step 2 of 3</span>
+            </div>
+
+            <div id="s2-apps-container" class="grid grid-cols-1 gap-4"></div>
+
+            <div class="flex items-center justify-between pt-3">
+              <button type="button" onclick="goToS2Step(1)"
+                      class="px-4 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold transition inline-flex items-center gap-2">
+                <i class="fa-solid fa-arrow-left"></i> Back
+              </button>
+              <button type="button" onclick="goToS2Step(3)"
+                      class="px-6 py-3 rounded-2xl bg-gradient-to-r from-teal-600 to-sky-600 hover:opacity-95 text-white text-sm font-extrabold shadow-lg transition inline-flex items-center gap-2">
+                Next: Guardrails &amp; Big Ideas <i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- S2 STEP 3: Comfort Stance, Word Cloud & Open Ideas -->
+        <div id="s2-step-3" class="hidden space-y-6">
+          <div class="card-white rounded-3xl p-6 sm:p-7 space-y-6 border-t-4 border-t-amber-500">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-amber-500 to-rose-500 text-white flex items-center justify-center font-extrabold text-sm shadow-md">3</div>
+                <div>
+                  <h3 class="text-lg font-extrabold text-slate-900">Your Stance, Word Cloud &amp; Ideas</h3>
+                  <p class="text-xs text-slate-500">Quick final pulse — your answer updates the live screen instantly!</p>
+                </div>
+              </div>
+              <span class="text-[11px] font-bold px-3 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-200">Step 3 of 3</span>
+            </div>
+
+            <!-- Stance Cards -->
+            <div>
+              <label class="block text-sm font-bold text-slate-800 mb-3">
+                How comfortable are you letting students use AI in your engineering labs? <span class="text-rose-600">*</span>
+              </label>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                  <input type="radio" id="stance-open" name="s2-stance" value="Open with Guidelines" required class="hidden stance-radio" />
+                  <label for="stance-open" class="cursor-pointer block h-full p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-emerald-400 transition text-center space-y-1.5">
+                    <div class="text-2xl">🟢</div>
+                    <div class="text-sm font-extrabold text-slate-900">Open with Guidelines</div>
+                    <div class="text-[11px] text-slate-500">Encourage use across stages with clear citation &amp; verification rules.</div>
+                  </label>
+                </div>
+                <div>
+                  <input type="radio" id="stance-guided" name="s2-stance" value="Guided Tools Only" class="hidden stance-radio" />
+                  <label for="stance-guided" class="cursor-pointer block h-full p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-amber-400 transition text-center space-y-1.5">
+                    <div class="text-2xl">🟡</div>
+                    <div class="text-sm font-extrabold text-slate-900">Guided Tools Only</div>
+                    <div class="text-[11px] text-slate-500">Allow only approved assistants (e.g., NotebookLM from lab manuals).</div>
+                  </label>
+                </div>
+                <div>
+                  <input type="radio" id="stance-restricted" name="s2-stance" value="Restricted / Minimal" class="hidden stance-radio" />
+                  <label for="stance-restricted" class="cursor-pointer block h-full p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-rose-400 transition text-center space-y-1.5">
+                    <div class="text-2xl">🔴</div>
+                    <div class="text-sm font-extrabold text-slate-900">Restricted / Minimal</div>
+                    <div class="text-[11px] text-slate-500">Focus on fundamentals first; keep AI limited to pre-lab or optional study.</div>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Word Cloud Input -->
+            <div class="p-5 rounded-2xl bg-gradient-to-r from-indigo-50 via-purple-50 to-pink-50 border border-indigo-200 space-y-2">
+              <label class="block text-sm font-extrabold text-indigo-950">
+                <i class="fa-solid fa-cloud mr-1.5 text-fuchsia-600"></i> One word: Your biggest HOPE or CONCERN about students using AI in labs
+              </label>
+              <input type="text" id="s2-keyword" placeholder="e.g., Faster debugging, Over-reliance, Confidence, Integrity, Deeper understanding"
+                     class="w-full bg-white border-2 border-indigo-200 rounded-xl px-4 py-3 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-fuchsia-500" />
+            </div>
+
+            <!-- Open Comment -->
+            <div>
+              <label class="block text-sm font-bold text-slate-800 mb-1.5">
+                Any real classroom example or idea for Part 2? <span class="text-xs font-normal text-slate-500">(Optional — no names)</span>
+              </label>
+              <textarea id="s2-comment" rows="3" placeholder="Share a course activity, guardrail idea, or student AI win/challenge..."
+                        class="w-full bg-white border-2 border-slate-200 rounded-2xl px-4 py-3 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-fuchsia-500"></textarea>
+            </div>
+
+            <div class="flex items-center justify-between pt-3">
+              <button type="button" onclick="goToS2Step(2)"
+                      class="px-4 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold transition inline-flex items-center gap-2">
+                <i class="fa-solid fa-arrow-left"></i> Back
+              </button>
+              <button type="submit"
+                      class="px-7 py-3.5 rounded-2xl bg-gradient-to-r from-indigo-600 via-fuchsia-600 to-rose-500 hover:opacity-95 text-white text-sm font-extrabold shadow-xl transition inline-flex items-center gap-2">
+                <i class="fa-solid fa-rocket"></i> Submit Part 2 Vote!
+              </button>
+            </div>
+          </div>
+        </div>
+      </form>
+
+      <!-- S2 Thank You Screen -->
+      <div id="s2-thankyou" class="hidden card-white rounded-3xl p-10 text-center space-y-4">
+        <div class="w-20 h-20 mx-auto rounded-3xl bg-gradient-to-br from-fuchsia-500 to-indigo-600 text-white flex items-center justify-center text-4xl shadow-lg">
+          <i class="fa-solid fa-party-horn fa-check"></i>
+        </div>
+        <h3 class="text-2xl font-extrabold text-slate-900">Vote submitted! Thank you!</h3>
+        <p class="text-sm text-slate-600 max-w-md mx-auto">
+          Your answers are now live on the big screen. Check out the colorful Part 2 results dashboard!
+        </p>
+        <div class="flex flex-wrap justify-center gap-3 pt-2">
+          <button onclick="switchTab('live'); switchLivePart(2);" class="px-6 py-3 rounded-2xl bg-gradient-to-r from-indigo-600 to-fuchsia-600 hover:opacity-95 text-white text-sm font-extrabold shadow-md transition">
+            <i class="fa-solid fa-chart-column mr-1.5"></i>See Part 2 Live Results
+          </button>
+          <button onclick="resetS2Form()" class="px-5 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold transition">
+            Submit Another
+          </button>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 3: LIVE RESULTS & QR DASHBOARD                        -->
+    <!-- ========================================================= -->
+    <section id="view-live" class="hidden space-y-6">
+
+      <!-- Part 1 / Part 2 Switcher Bar -->
+      <div class="card-white rounded-2xl p-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <button onclick="switchLivePart(1)" id="live-switch-1"
+                  class="px-4 py-2 rounded-xl text-xs font-extrabold bg-indigo-600 text-white shadow-sm transition">
+            <i class="fa-solid fa-clipboard-question mr-1.5"></i>Part 1: Lab Prep (<span id="badge-count-1">0</span>)
+          </button>
+          <button onclick="switchLivePart(2)" id="live-switch-2"
+                  class="px-4 py-2 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-600 hover:bg-fuchsia-50 hover:text-fuchsia-700 transition">
+            <i class="fa-solid fa-user-graduate mr-1.5"></i>Part 2: Supporting Students (<span id="badge-count-2">0</span>)
+          </button>
+        </div>
+        <button onclick="exportCSV()" class="px-3.5 py-2 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-700 border border-teal-200 text-xs font-bold transition">
+          <i class="fa-solid fa-file-csv mr-1.5"></i>Export Current Part CSV
+        </button>
+      </div>
+
+      <!-- Top Row: Shared QR Card + Dynamic KPIs -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- QR Code Card -->
+        <div class="lg:col-span-4 card-white rounded-2xl p-6 flex flex-col items-center text-center justify-between">
+          <div>
+            <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 mb-2">
+              <i class="fa-solid fa-qrcode"></i> Scan to Participate
+            </span>
+            <h2 id="qr-title" class="text-lg font-extrabold text-slate-900">Join the Live Poll</h2>
+          </div>
+
+          <div id="qrcode-box" class="my-4 p-3 bg-white rounded-2xl border-2 border-slate-200 shadow-inner"></div>
+
+          <p id="qr-url-label" class="text-[11px] font-mono text-slate-500 break-all max-w-full mb-3"></p>
+
+          <div class="flex flex-wrap justify-center gap-2">
+            <button onclick="copyShareUrl()" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">
+              <i class="fa-regular fa-copy mr-1"></i>Copy Link
+            </button>
+          </div>
+        </div>
+
+        <!-- PART 1 LIVE CONTENT -->
+        <div id="live-panel-1" class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-3 gap-4 content-start">
+          <div class="card-white rounded-2xl p-5 flex items-center gap-4">
+            <div class="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-xl">
+              <i class="fa-solid fa-users"></i>
+            </div>
+            <div>
+              <p class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Total Responses</p>
+              <p id="kpi-total" class="text-3xl font-extrabold text-slate-900">0</p>
+            </div>
+          </div>
+
+          <div class="card-white rounded-2xl p-5 flex items-center gap-4">
+            <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-xl">
+              <i class="fa-solid fa-fire"></i>
+            </div>
+            <div class="min-w-0">
+              <p class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Top Pain Point</p>
+              <p id="kpi-top-pain" class="text-sm font-extrabold text-slate-900 truncate">—</p>
+            </div>
+          </div>
+
+          <div class="card-white rounded-2xl p-5 flex items-center gap-4">
+            <div class="w-12 h-12 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center text-xl">
+              <i class="fa-solid fa-wand-magic-sparkles"></i>
+            </div>
+            <div class="min-w-0">
+              <p class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Top AI Tool</p>
+              <p id="kpi-top-tool" class="text-sm font-extrabold text-slate-900 truncate">—</p>
+            </div>
+          </div>
+
+          <div class="sm:col-span-3 grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="card-white rounded-2xl p-5">
+              <h3 class="text-sm font-bold text-slate-800 mb-3 flex items-center gap-2">
+                <i class="fa-solid fa-building-columns text-indigo-600"></i> Responses by Department
+              </h3>
+              <div class="h-52 relative"><canvas id="chart-dept"></canvas></div>
+            </div>
+            <div class="card-white rounded-2xl p-5">
+              <h3 class="text-sm font-bold text-slate-800 mb-3 flex items-center gap-2">
+                <i class="fa-solid fa-masks-theater text-teal-600"></i> AI Lab Personas
+              </h3>
+              <div class="h-52 relative"><canvas id="chart-persona"></canvas></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PART 2 LIVE KPIs + STAGE & STANCE -->
+        <div id="live-panel-2" class="hidden lg:col-span-8 grid grid-cols-1 sm:grid-cols-3 gap-4 content-start">
+          <div class="card-white rounded-2xl p-5 flex items-center gap-4 border-b-4 border-b-fuchsia-500">
+            <div class="w-12 h-12 rounded-xl bg-fuchsia-50 text-fuchsia-600 flex items-center justify-center text-xl">
+              <i class="fa-solid fa-user-graduate"></i>
+            </div>
+            <div>
+              <p class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Part 2 Votes</p>
+              <p id="s2-kpi-total" class="text-3xl font-extrabold text-slate-900">0</p>
+            </div>
+          </div>
+
+          <div class="card-white rounded-2xl p-5 flex items-center gap-4 border-b-4 border-b-indigo-500">
+            <div class="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-xl">
+              <i class="fa-solid fa-trophy"></i>
+            </div>
+            <div class="min-w-0">
+              <p class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Top AI App</p>
+              <p id="s2-kpi-top-app" class="text-sm font-extrabold text-slate-900 truncate">—</p>
+            </div>
+          </div>
+
+          <div class="card-white rounded-2xl p-5 flex items-center gap-4 border-b-4 border-b-teal-500">
+            <div class="w-12 h-12 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center text-xl">
+              <i class="fa-solid fa-timeline"></i>
+            </div>
+            <div class="min-w-0">
+              <p class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Priority Stage</p>
+              <p id="s2-kpi-top-stage" class="text-sm font-extrabold text-slate-900 truncate">—</p>
+            </div>
+          </div>
+
+          <div class="sm:col-span-3 grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="card-white rounded-2xl p-5">
+              <h3 class="text-sm font-bold text-slate-800 mb-3 flex items-center gap-2">
+                <i class="fa-solid fa-layer-group text-fuchsia-600"></i> Priority Lab Stage
+              </h3>
+              <div class="h-52 relative"><canvas id="chart-s2-stage"></canvas></div>
+            </div>
+            <div class="card-white rounded-2xl p-5">
+              <h3 class="text-sm font-bold text-slate-800 mb-3 flex items-center gap-2">
+                <i class="fa-solid fa-shield-halved text-teal-600"></i> Student AI Comfort Stance
+              </h3>
+              <div class="h-52 relative"><canvas id="chart-s2-stance"></canvas></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PART 1 EXTRA CHARTS -->
+      <div id="live-charts-1" class="space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="card-white rounded-2xl p-6">
+            <h3 class="text-base font-bold text-slate-900 mb-1 flex items-center gap-2">
+              <i class="fa-solid fa-toolbox text-sky-600"></i> AI Tools Currently Used
+            </h3>
+            <p class="text-xs text-slate-500 mb-4">Multi-select frequency across respondents</p>
+            <div class="h-72 relative"><canvas id="chart-tools"></canvas></div>
+          </div>
+
+          <div class="card-white rounded-2xl p-6">
+            <h3 class="text-base font-bold text-slate-900 mb-1 flex items-center gap-2">
+              <i class="fa-solid fa-gauge-high text-amber-600"></i> Lab Prep Pain Points (Avg 1–5)
+            </h3>
+            <p class="text-xs text-slate-500 mb-4">Higher score = bigger pain point (5 = Major)</p>
+            <div class="h-72 relative"><canvas id="chart-pain"></canvas></div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="card-white rounded-2xl p-6">
+            <h3 class="text-base font-bold text-slate-900 mb-1 flex items-center gap-2">
+              <i class="fa-solid fa-scale-balanced text-indigo-600"></i> Views on AI Integration (Avg 1–5)
+            </h3>
+            <p class="text-xs text-slate-500 mb-4">1 = Strongly Disagree, 5 = Strongly Agree</p>
+            <div class="h-64 relative"><canvas id="chart-agreement"></canvas></div>
+          </div>
+
+          <div class="card-white rounded-2xl p-6">
+            <h3 class="text-base font-bold text-slate-900 mb-1 flex items-center gap-2">
+              <i class="fa-solid fa-handshake-angle text-teal-600"></i> Support Requested Most
+            </h3>
+            <p class="text-xs text-slate-500 mb-4">What would help AUS CEN instructors most</p>
+            <div class="h-64 relative"><canvas id="chart-support"></canvas></div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="card-white rounded-2xl p-6">
+            <h3 class="text-base font-bold text-slate-900 mb-1 flex items-center gap-2">
+              <i class="fa-solid fa-cloud text-indigo-600"></i> Live Word Cloud: What to Automate
+            </h3>
+            <p class="text-xs text-slate-500 mb-4">Keywords submitted by lab instructors</p>
+            <div id="word-cloud-box" class="min-h-[180px] flex flex-wrap items-center justify-center gap-2.5 p-4 bg-slate-50/80 rounded-xl border border-slate-200"></div>
+          </div>
+
+          <div class="card-white rounded-2xl p-6 flex flex-col">
+            <h3 class="text-base font-bold text-slate-900 mb-1 flex items-center gap-2">
+              <i class="fa-solid fa-lightbulb text-amber-500"></i> Submitted Ideas &amp; Comments
+            </h3>
+            <p class="text-xs text-slate-500 mb-4">Latest suggestions for lab prep &amp; AI integration</p>
+            <div id="comments-feed" class="space-y-2.5 max-h-[240px] overflow-y-auto pr-1"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PART 2 EXTRA CHARTS -->
+      <div id="live-charts-2" class="hidden space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="card-white rounded-2xl p-6">
+            <h3 class="text-base font-bold text-slate-900 mb-1 flex items-center gap-2">
+              <i class="fa-solid fa-ranking-star text-fuchsia-600"></i> Impact Rating of the 7 AI Applications (Avg 1–5)
+            </h3>
+            <p class="text-xs text-slate-500 mb-4">Higher score = biggest perceived impact on student learning</p>
+            <div class="h-80 relative"><canvas id="chart-s2-apps"></canvas></div>
+          </div>
+
+          <div class="card-white rounded-2xl p-6">
+            <h3 class="text-base font-bold text-slate-900 mb-1 flex items-center gap-2">
+              <i class="fa-solid fa-screwdriver-wrench text-sky-600"></i> Ready-Made Solutions Interest
+            </h3>
+            <p class="text-xs text-slate-500 mb-4">Tools instructors have used or want to explore</p>
+            <div class="h-80 relative"><canvas id="chart-s2-tools"></canvas></div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="card-white rounded-2xl p-6">
+            <h3 class="text-base font-bold text-slate-900 mb-1 flex items-center gap-2">
+              <i class="fa-solid fa-cloud text-fuchsia-600"></i> Live Word Cloud: Student AI Hopes &amp; Concerns
+            </h3>
+            <p class="text-xs text-slate-500 mb-4">Live keywords submitted in Part 2</p>
+            <div id="s2-word-cloud-box" class="min-h-[180px] flex flex-wrap items-center justify-center gap-2.5 p-4 bg-gradient-to-br from-indigo-50/70 via-fuchsia-50/60 to-amber-50/60 rounded-xl border border-indigo-100"></div>
+          </div>
+
+          <div class="card-white rounded-2xl p-6 flex flex-col">
+            <h3 class="text-base font-bold text-slate-900 mb-1 flex items-center gap-2">
+              <i class="fa-solid fa-comments text-teal-600"></i> Classroom Ideas &amp; Examples
+            </h3>
+            <p class="text-xs text-slate-500 mb-4">Latest Part 2 comments from instructors</p>
+            <div id="s2-comments-feed" class="space-y-2.5 max-h-[240px] overflow-y-auto pr-1"></div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 4: NO-CODE MANAGE QUESTIONS EDITOR                    -->
+    <!-- ========================================================= -->
+    <section id="view-manage" class="hidden space-y-6">
+      <div class="card-highlight rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <h2 class="text-xl font-extrabold text-slate-900">Manage Survey Questions &amp; Options</h2>
+          <p class="text-xs text-slate-600 mt-1">Add or remove Part 1 options — changes apply instantly.</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="resetResponses()" class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-semibold transition">
+            <i class="fa-solid fa-trash-can mr-1.5"></i>Clear Local Responses
+          </button>
+          <button onclick="resetConfigToDefault()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">
+            <i class="fa-solid fa-rotate-left mr-1.5"></i>Reset Default Questions
+          </button>
+        </div>
+      </div>
+
+      <div id="editor-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+    </section>
+
+  </main>
+
+  <!-- Firebase Cloud Sync Modal (kept for JS compatibility, button hidden) -->
+  <div id="sync-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
+          <i class="fa-solid fa-cloud text-sky-600"></i> Cloud Sync Settings
+        </h3>
+        <button onclick="closeSyncModal()" class="text-slate-400 hover:text-slate-700"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+      <textarea id="firebase-config-input" rows="7" class="w-full font-mono text-xs bg-slate-50 border border-slate-300 rounded-xl p-3 focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+      <div class="flex items-center justify-end gap-2 pt-2">
+        <button onclick="closeSyncModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-semibold">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-slate-900 text-white px-4 py-2.5 rounded-xl shadow-xl text-xs font-semibold flex items-center gap-2 opacity-0 pointer-events-none transition-all duration-300 z-50">
+    <i class="fa-solid fa-circle-check text-teal-400"></i>
+    <span id="toast-msg">Saved!</span>
+  </div>
+
+  <!-- Firebase SDK (compat for easy single-file usage) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+  <script>
+    // =========================================================================
+    // PART 1 DEFAULT CONFIGURATION
+    // =========================================================================
+    const DEFAULT_CONFIG = {
+      warmup: [
+        "AI-generated questions can replace static lab handouts for pre-lab preparation."
+      ],
+      departments: [
+        "Chemical and Biological Engineering",
+        "Civil Engineering",
+        "Computer Science and Engineering",
+        "Electrical Engineering",
+        "Industrial Engineering",
+        "Mechanical Engineering",
+        "Multidisciplinary Programs"
+      ],
+      tools: [
+        "ChatGPT", "Claude", "Gemini", "Microsoft Copilot",
+        "NotebookLM", "Quizizz", "Labster / MATLAB Simulink", "Synthesia", "None yet"
+      ],
+      personas: [
+        "The Curious Explorer – Still testing the waters with AI",
+        "The Practical Optimizer – Using AI to save prep time",
+        "The Skeptical Guardian – Focused on academic integrity & fundamentals",
+        "The Power Automator – Building workflows, prompts & AI-assisted labs"
+      ],
+      tasks: [
+        "Developing laboratory experiments",
+        "Preparing laboratory manuals",
+        "Creating pre-lab assessments",
+        "Developing virtual laboratories",
+        "Generating experimental datasets",
+        "Preparing instructional videos",
+        "Developing alternative experiments",
+        "Preparing safety checklists"
+      ],
+      agreements: [
+        "Virtual labs effectively complement hands-on engineering experiments.",
+        "AI-assisted scaffolded learning handouts improve student readiness.",
+        "Video-based learning (e.g., using NotebookLM) saves prep time and boosts engagement."
+      ],
+      support: [
+        "Hands-on workshops tailored to engineering labs",
+        "Ready-to-use prompt library for lab prep",
+        "University-provided paid AI licenses",
+        "Clear guidelines on AI integrity",
+        "Examples/templates from other AUS CEN instructors"
+      ]
+    };
+
+    // =========================================================================
+    // PART 2 DATA (FROM YOUR "SUPPORTING STUDENTS" SLIDES)
+    // =========================================================================
+    const S2_STAGES = [
+      { id: 'Before the Lab', label: 'Before the Lab', desc: 'Virtual lab practice before touching hardware', icon: 'fa-flask-vial', color: 'text-sky-600 bg-sky-50' },
+      { id: 'Before & During', label: 'Before & During', desc: 'Personalized theory & equation explanations', icon: 'fa-brain', color: 'text-purple-600 bg-purple-50' },
+      { id: 'During the Lab', label: 'During the Lab', desc: 'AI TA & equipment troubleshooting support', icon: 'fa-microscope', color: 'text-teal-600 bg-teal-50' },
+      { id: 'During & After', label: 'During & After', desc: 'Guided coding & debugging assistance', icon: 'fa-code', color: 'text-indigo-600 bg-indigo-50' },
+      { id: 'After the Lab', label: 'After the Lab', desc: 'Data interpretation & lab report feedback', icon: 'fa-chart-line', color: 'text-rose-600 bg-rose-50' }
+    ];
+
+    const S2_TOOLS = [
+      'NotebookLM', 'Custom GPTs', 'ChatGPT', 'ChatGPT Study Mode',
+      'Gemini', 'Claude', 'GitHub Copilot', 'MATLAB Copilot', 'Labster', 'Grammarly'
+    ];
+
+    const S2_APPLICATIONS = [
+      {
+        title: 'Virtual laboratory practice',
+        stage: 'Before the Lab',
+        badge: 'bg-sky-100 text-sky-800',
+        border: 'border-l-sky-500',
+        icon: 'fa-vr-cardboard',
+        iconBg: 'bg-sky-500',
+        example: 'Interactive simulations with guided feedback before touching physical hardware.',
+        tools: 'Labster'
+      },
+      {
+        title: 'Personalized learning',
+        stage: 'Before & During',
+        badge: 'bg-purple-100 text-purple-800',
+        border: 'border-l-purple-500',
+        icon: 'fa-brain',
+        iconBg: 'bg-purple-500',
+        example: 'Adapts explanations of underlying theory and equations to each student’s understanding.',
+        tools: 'ChatGPT Study Mode, Gemini'
+      },
+      {
+        title: 'AI laboratory teaching assistant',
+        stage: 'During the Lab',
+        badge: 'bg-teal-100 text-teal-800',
+        border: 'border-l-teal-500',
+        icon: 'fa-robot',
+        iconBg: 'bg-teal-500',
+        example: 'Answers procedural questions strictly from uploaded, approved lab manuals.',
+        tools: 'NotebookLM, Custom GPTs'
+      },
+      {
+        title: 'Equipment troubleshooting support',
+        stage: 'During the Lab',
+        badge: 'bg-amber-100 text-amber-800',
+        border: 'border-l-amber-500',
+        icon: 'fa-screwdriver-wrench',
+        iconBg: 'bg-amber-500',
+        example: 'Translates error messages into plain steps and flags when to call the instructor.',
+        tools: 'NotebookLM, ChatGPT'
+      },
+      {
+        title: 'Programming assistance',
+        stage: 'During & After',
+        badge: 'bg-indigo-100 text-indigo-800',
+        border: 'border-l-indigo-500',
+        icon: 'fa-laptop-code',
+        iconBg: 'bg-indigo-500',
+        example: 'Explains coding errors and guides step-by-step debugging without handing over full solutions.',
+        tools: 'GitHub Copilot, MATLAB Copilot'
+      },
+      {
+        title: 'Experimental data interpretation',
+        stage: 'After the Lab',
+        badge: 'bg-fuchsia-100 text-fuchsia-800',
+        border: 'border-l-fuchsia-500',
+        icon: 'fa-chart-area',
+        iconBg: 'bg-fuchsia-500',
+        example: 'Helps students reason through anomalous measurements, noise, and sources of error.',
+        tools: 'ChatGPT, Claude'
+      },
+      {
+        title: 'Laboratory report feedback',
+        stage: 'After the Lab',
+        badge: 'bg-rose-100 text-rose-800',
+        border: 'border-l-rose-500',
+        icon: 'fa-file-signature',
+        iconBg: 'bg-rose-500',
+        example: 'Formative feedback on report structure, clarity, data presentation, and rubric alignment.',
+        tools: 'Grammarly, ChatGPT'
+      }
+    ];
+
+    const STORAGE_CONFIG_KEY = 'aus_ai_labs_config_v1';
+    const STORAGE_RESP_KEY = 'aus_ai_labs_responses_v1';
+
+    let surveyConfig = JSON.parse(localStorage.getItem(STORAGE_CONFIG_KEY)) || structuredClone(DEFAULT_CONFIG);
+    let responses = JSON.parse(localStorage.getItem(STORAGE_RESP_KEY)) || [];
+    let currentLivePart = 1;
+    let s2Ratings = {};
+    let db = null;
+    let charts = {};
+
+    // =========================================================================
+    // INITIALIZATION
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      renderSurveyForm();
+      renderS2Form();
+      renderEditor();
+      generateQR();
+      initFirebaseFromStorage();
+      renderDashboard();
+
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('view') === 'live') {
+        switchTab('live');
+      } else if (params.get('part') === '2') {
+        switchTab('students');
+      } else {
+        switchTab('survey');
+      }
+    });
+
+    // =========================================================================
+    // TABS & MOBILE MENU
+    // =========================================================================
+    function switchTab(tab) {
+      ['survey', 'students', 'live', 'manage'].forEach(t => {
+        document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tab);
+        const btn = document.getElementById(`tab-btn-${t}`);
+        if (btn) {
+          if (t === tab) {
+            btn.className = t === 'students'
+              ? 'px-3.5 py-2 text-xs font-semibold rounded-lg bg-gradient-to-r from-fuchsia-600 to-indigo-600 text-white shadow-sm transition-all'
+              : 'px-3.5 py-2 text-xs font-semibold rounded-lg bg-indigo-600 text-white shadow-sm transition-all';
+          } else {
+            btn.className = 'px-3.5 py-2 text-xs font-semibold rounded-lg text-slate-600 hover:text-indigo-700 hover:bg-white transition-all';
+          }
+        }
+      });
+      if (tab === 'live') {
+        setTimeout(() => renderDashboard(), 60);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function switchLivePart(part) {
+      currentLivePart = part;
+      const b1 = document.getElementById('live-switch-1');
+      const b2 = document.getElementById('live-switch-2');
+      if (part === 1) {
+        b1.className = 'px-4 py-2 rounded-xl text-xs font-extrabold bg-indigo-600 text-white shadow-sm transition';
+        b2.className = 'px-4 py-2 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-600 hover:bg-fuchsia-50 hover:text-fuchsia-700 transition';
+        document.getElementById('qr-title').innerText = 'Join Part 1: Lab Prep';
+      } else {
+        b2.className = 'px-4 py-2 rounded-xl text-xs font-extrabold bg-gradient-to-r from-fuchsia-600 to-indigo-600 text-white shadow-sm transition';
+        b1.className = 'px-4 py-2 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-600 hover:bg-indigo-50 hover:text-indigo-700 transition';
+        document.getElementById('qr-title').innerText = 'Join Part 2: Students';
+      }
+      document.getElementById('live-panel-1').classList.toggle('hidden', part !== 1);
+      document.getElementById('live-charts-1').classList.toggle('hidden', part !== 1);
+      document.getElementById('live-panel-2').classList.toggle('hidden', part !== 2);
+      document.getElementById('live-charts-2').classList.toggle('hidden', part !== 2);
+      generateQR();
+      renderDashboard();
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    }
+    document.getElementById('mobile-menu-btn').addEventListener('click', toggleMobileMenu);
+
+    function goToSurveyStep(step) {
+      [1, 2, 3].forEach(s => {
+        document.getElementById(`survey-step-${s}`).classList.toggle('hidden', s !== step);
+      });
+      document.querySelectorAll('.step-pill').forEach((pill, i) => {
+        pill.className = (i + 1) === step
+          ? 'step-pill w-8 h-8 rounded-lg text-xs font-bold bg-indigo-600 text-white shadow-sm transition'
+          : (i + 1) < step
+            ? 'step-pill w-8 h-8 rounded-lg text-xs font-bold bg-teal-600 text-white transition'
+            : 'step-pill w-8 h-8 rounded-lg text-xs font-bold bg-slate-200 text-slate-600 transition';
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goToS2Step(step) {
+      [1, 2, 3].forEach(s => {
+        document.getElementById(`s2-step-${s}`).classList.toggle('hidden', s !== step);
+      });
+      document.querySelectorAll('.s2-step-pill').forEach((pill, i) => {
+        pill.className = (i + 1) === step
+          ? 's2-step-pill w-8 h-8 rounded-xl text-xs font-extrabold bg-white text-indigo-700 shadow-sm transition'
+          : (i + 1) < step
+            ? 's2-step-pill w-8 h-8 rounded-xl text-xs font-extrabold bg-emerald-400 text-slate-900 transition'
+            : 's2-step-pill w-8 h-8 rounded-xl text-xs font-extrabold bg-white/25 text-white transition';
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // RENDER PART 1 SURVEY FORM
+    // =========================================================================
+    function renderSurveyForm() {
+      const warmupBox = document.getElementById('warmup-container');
+      warmupBox.innerHTML = `<div class="text-xs font-bold text-sky-800 flex items-center gap-1.5"><i class="fa-solid fa-sparkles"></i> Quick Warm-Up</div>` +
+        surveyConfig.warmup.map((q, i) => `
+          <div>
+            <div class="flex justify-between text-xs font-semibold text-slate-700 mb-1">
+              <span>${escapeHTML(q)}</span>
+              <span id="warmup-val-${i}" class="font-mono text-indigo-600">3 / 5</span>
+            </div>
+            <input type="range" min="1" max="5" value="3" data-warmup="${i}"
+                   oninput="document.getElementById('warmup-val-${i}').innerText = this.value + ' / 5'"
+                   class="w-full h-2 bg-sky-200 rounded-lg appearance-none cursor-pointer" />
+          </div>
+        `).join('');
+
+      const deptSel = document.getElementById('q-department');
+      deptSel.innerHTML = `<option value="">Select your department...</option>` +
+        surveyConfig.departments.map(d => `<option value="${escapeAttr(d)}">${escapeHTML(d)}</option>`).join('');
+
+      document.getElementById('q-tools-container').innerHTML = surveyConfig.tools.map((t, i) => `
+        <div>
+          <input type="checkbox" id="tool-${i}" name="tools" value="${escapeAttr(t)}" class="hidden chip-check" />
+          <label for="tool-${i}" class="cursor-pointer inline-flex items-center px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-xs font-semibold text-slate-700 hover:border-indigo-400 transition">
+            ${escapeHTML(t)}
+          </label>
+        </div>
+      `).join('');
+
+      document.getElementById('q-personas-container').innerHTML = surveyConfig.personas.map((p, i) => {
+        const parts = p.split('–');
+        const title = parts[0].trim();
+        const desc = parts.slice(1).join('–').trim();
+        return `
+          <div>
+            <input type="radio" id="persona-${i}" name="persona" value="${escapeAttr(title)}" required class="hidden persona-radio" />
+            <label for="persona-${i}" class="cursor-pointer block p-4 rounded-xl border border-slate-200 bg-white hover:border-indigo-300 transition h-full">
+              <div class="text-sm font-bold text-slate-900">${escapeHTML(title)}</div>
+              ${desc ? `<div class="text-xs text-slate-500 mt-1">${escapeHTML(desc)}</div>` : ''}
+            </label>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('q-tasks-container').innerHTML = surveyConfig.tasks.map((task, i) => `
+        <div class="p-4 rounded-xl bg-slate-50/80 border border-slate-200 grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+          <div class="md:col-span-5 text-sm font-semibold text-slate-800">${escapeHTML(task)}</div>
+          <div class="md:col-span-5 flex items-center gap-3">
+            <span class="text-[11px] text-slate-400">1</span>
+            <input type="range" min="1" max="5" value="3" id="task-rating-${i}"
+                   oninput="document.getElementById('task-val-${i}').innerText = this.value"
+                   class="flex-grow h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer" />
+            <span class="text-[11px] text-slate-400">5</span>
+            <span id="task-val-${i}" class="w-7 text-center font-mono text-xs font-bold px-1.5 py-0.5 rounded-md bg-indigo-50 text-indigo-700">3</span>
+          </div>
+          <div class="md:col-span-2 flex md:justify-end">
+            <label class="inline-flex items-center gap-2 text-xs font-semibold text-teal-700 cursor-pointer">
+              <input type="checkbox" id="task-ai-${i}" class="w-4 h-4 accent-teal-600 rounded" />
+              Tried AI
+            </label>
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('q-agreements-container').innerHTML = surveyConfig.agreements.map((q, i) => `
+        <div class="p-4 rounded-xl bg-slate-50/80 border border-slate-200 space-y-2">
+          <div class="flex justify-between items-start gap-2">
+            <span class="text-sm font-semibold text-slate-800">${escapeHTML(q)}</span>
+            <span id="agree-val-${i}" class="font-mono text-xs font-bold px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 shrink-0">3 / 5</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="text-[10px] font-medium text-slate-500 whitespace-nowrap">Strongly Disagree</span>
+            <input type="range" min="1" max="5" value="3" id="agree-rating-${i}"
+                   oninput="document.getElementById('agree-val-${i}').innerText = this.value + ' / 5'"
+                   class="flex-grow h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer" />
+            <span class="text-[10px] font-medium text-slate-500 whitespace-nowrap">Strongly Agree</span>
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('q-support-container').innerHTML = surveyConfig.support.map((s) => `
+        <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 bg-white hover:border-indigo-300 cursor-pointer transition">
+          <input type="checkbox" name="support" value="${escapeAttr(s)}" class="w-4 h-4 accent-indigo-600 rounded shrink-0" />
+          <span class="text-xs font-semibold text-slate-700">${escapeHTML(s)}</span>
+        </label>
+      `).join('');
+    }
+
+    // =========================================================================
+    // RENDER PART 2 SURVEY FORM (SLIDO STYLE)
+    // =========================================================================
+    function renderS2Form() {
+      const deptSel = document.getElementById('s2-department');
+      deptSel.innerHTML = `<option value="">Select your department...</option>` +
+        surveyConfig.departments.map(d => `<option value="${escapeAttr(d)}">${escapeHTML(d)}</option>`).join('');
+
+      document.getElementById('s2-stages-container').innerHTML = S2_STAGES.map((st, i) => `
+        <div>
+          <input type="radio" id="s2-stage-${i}" name="s2-stage" value="${escapeAttr(st.id)}" required class="hidden stage-radio" />
+          <label for="s2-stage-${i}" class="cursor-pointer flex items-start gap-3 p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-fuchsia-300 transition h-full">
+            <div class="w-10 h-10 rounded-xl ${st.color} flex items-center justify-center shrink-0 text-base">
+              <i class="fa-solid ${st.icon}"></i>
+            </div>
+            <div>
+              <div class="text-sm font-extrabold text-slate-900">${escapeHTML(st.label)}</div>
+              <div class="text-[11px] text-slate-500 mt-0.5 leading-snug">${escapeHTML(st.desc)}</div>
+            </div>
+          </label>
+        </div>
+      `).join('');
+
+      document.getElementById('s2-tools-container').innerHTML = S2_TOOLS.map((t, i) => `
+        <div>
+          <input type="checkbox" id="s2-tool-${i}" name="s2-tools" value="${escapeAttr(t)}" class="hidden slido-chip" />
+          <label for="s2-tool-${i}" class="cursor-pointer inline-flex items-center px-4 py-2.5 rounded-2xl border-2 border-slate-200 bg-white text-xs font-bold text-slate-700 hover:border-indigo-400 transition">
+            ${escapeHTML(t)}
+          </label>
+        </div>
+      `).join('');
+
+      s2Ratings = {};
+      document.getElementById('s2-apps-container').innerHTML = S2_APPLICATIONS.map((app, i) => {
+        s2Ratings[app.title] = 3;
+        return `
+          <div class="p-4 sm:p-5 rounded-2xl bg-slate-50/80 border border-slate-200 border-l-4 ${app.border} flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div class="flex items-start gap-3.5 max-w-xl">
+              <div class="w-10 h-10 rounded-xl ${app.iconBg} text-white flex items-center justify-center shrink-0 text-base shadow-sm">
+                <i class="fa-solid ${app.icon}"></i>
+              </div>
+              <div class="space-y-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <h4 class="text-sm font-extrabold text-slate-900">${escapeHTML(app.title)}</h4>
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${app.badge}">${escapeHTML(app.stage)}</span>
+                </div>
+                <p class="text-xs text-slate-600 leading-relaxed">${escapeHTML(app.example)}</p>
+                <p class="text-[11px] font-semibold text-indigo-700"><i class="fa-solid fa-wand-magic-sparkles mr-1"></i>${escapeHTML(app.tools)}</p>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <div class="flex items-center gap-1.5" id="s2-rate-group-${i}">
+                ${[1, 2, 3, 4, 5].map(val => `
+                  <button type="button" onclick="setS2Rating(${i}, '${escapeAttr(app.title)}', ${val})"
+                          data-val="${val}"
+                          class="rate-pill ${val === 3 ? 'active' : ''} w-9 h-9 rounded-xl border-2 border-slate-200 bg-white text-xs font-extrabold text-slate-700 hover:border-indigo-400 transition">
+                    ${val}
+                  </button>
+                `).join('')}
+              </div>
+              <label class="inline-flex items-center gap-1.5 text-xs font-bold text-teal-700 bg-teal-50 border border-teal-200 px-3 py-2 rounded-xl cursor-pointer ml-1">
+                <input type="checkbox" id="s2-pilot-${i}" class="w-3.5 h-3.5 accent-teal-600 rounded" />
+                Want to pilot
+              </label>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function setS2Rating(idx, title, val) {
+      s2Ratings[title] = val;
+      const group = document.getElementById(`s2-rate-group-${idx}`);
+      group.querySelectorAll('.rate-pill').forEach(btn => {
+        btn.classList.toggle('active', Number(btn.dataset.val) === val);
+      });
+    }
+
+    // =========================================================================
+    // SUBMIT SURVEYS
+    // =========================================================================
+    function submitSurvey(e) {
+      e.preventDefault();
+      const dept = document.getElementById('q-department').value;
+      const personaEl = document.querySelector('input[name="persona"]:checked');
+      if (!dept || !personaEl) {
+        goToSurveyStep(1);
+        showToast('Please select your department and persona.');
+        return;
+      }
+
+      const tools = [...document.querySelectorAll('input[name="tools"]:checked')].map(c => c.value);
+      const otherTool = document.getElementById('q-tools-other').value.trim();
+      if (otherTool) tools.push(otherTool);
+
+      const support = [...document.querySelectorAll('input[name="support"]:checked')].map(c => c.value);
+      const otherSupport = document.getElementById('q-support-other').value.trim();
+      if (otherSupport) support.push(otherSupport);
+
+      const taskRatings = {};
+      const taskTriedAI = {};
+      surveyConfig.tasks.forEach((t, i) => {
+        taskRatings[t] = Number(document.getElementById(`task-rating-${i}`).value);
+        taskTriedAI[t] = document.getElementById(`task-ai-${i}`).checked;
+      });
+
+      const agreements = {};
+      surveyConfig.agreements.forEach((q, i) => {
+        agreements[q] = Number(document.getElementById(`agree-rating-${i}`).value);
+      });
+
+      const record = {
+        part: 1,
+        timestamp: Date.now(),
+        department: dept,
+        persona: personaEl.value,
+        tools,
+        taskRatings,
+        taskTriedAI,
+        agreements,
+        support,
+        keyword: document.getElementById('q-automate-keyword').value.trim(),
+        comment: document.getElementById('q-comments').value.trim()
+      };
+
+      saveResponse(record);
+      document.getElementById('survey-form').classList.add('hidden');
+      document.getElementById('survey-thankyou').classList.remove('hidden');
+      showToast('Part 1 response submitted!');
+    }
+
+    function submitS2(e) {
+      e.preventDefault();
+      const dept = document.getElementById('s2-department').value;
+      const stageEl = document.querySelector('input[name="s2-stage"]:checked');
+      const stanceEl = document.querySelector('input[name="s2-stance"]:checked');
+      if (!dept || !stageEl) {
+        goToS2Step(1);
+        showToast('Please select your department and priority lab stage.');
+        return;
+      }
+      if (!stanceEl) {
+        showToast('Please select your comfort stance.');
+        return;
+      }
+
+      const tools = [...document.querySelectorAll('input[name="s2-tools"]:checked')].map(c => c.value);
+      const pilots = S2_APPLICATIONS.filter((_, i) => document.getElementById(`s2-pilot-${i}`).checked).map(a => a.title);
+
+      const record = {
+        part: 2,
+        timestamp: Date.now(),
+        department: dept,
+        priorityStage: stageEl.value,
+        tools,
+        appRatings: { ...s2Ratings },
+        pilots,
+        stance: stanceEl.value,
+        keyword: document.getElementById('s2-keyword').value.trim(),
+        comment: document.getElementById('s2-comment').value.trim()
+      };
+
+      saveResponse(record);
+      document.getElementById('s2-form').classList.add('hidden');
+      document.getElementById('s2-thankyou').classList.remove('hidden');
+      showToast('Part 2 vote submitted!');
+    }
+
+    function resetSurveyForm() {
+      document.getElementById('survey-form').reset();
+      document.getElementById('survey-form').classList.remove('hidden');
+      document.getElementById('survey-thankyou').classList.add('hidden');
+      renderSurveyForm();
+      goToSurveyStep(1);
+    }
+
+    function resetS2Form() {
+      document.getElementById('s2-form').reset();
+      document.getElementById('s2-form').classList.remove('hidden');
+      document.getElementById('s2-thankyou').classList.add('hidden');
+      renderS2Form();
+      goToS2Step(1);
+    }
+
+    function saveResponse(record) {
+      if (db) {
+        db.collection('aus_ai_labs_responses').add(record)
+          .catch(() => {
+            responses.push(record);
+            localStorage.setItem(STORAGE_RESP_KEY, JSON.stringify(responses));
+          });
+      } else {
+        responses.push(record);
+        localStorage.setItem(STORAGE_RESP_KEY, JSON.stringify(responses));
+      }
+      renderDashboard();
+    }
+
+    // =========================================================================
+    // LIVE DASHBOARD & CHARTS
+    // =========================================================================
+    const PALETTE = ['#4F46E5', '#EC4899', '#0D9488', '#F59E0B', '#0284C7', '#7C3AED', '#E11D48', '#10B981'];
+
+    function renderDashboard() {
+      const part1 = responses.filter(r => r.part !== 2);
+      const part2 = responses.filter(r => r.part === 2);
+
+      document.getElementById('badge-count-1').innerText = part1.length;
+      document.getElementById('badge-count-2').innerText = part2.length;
+
+      // ---------- PART 1 ----------
+      document.getElementById('kpi-total').innerText = part1.length;
+
+      const deptCounts = countBy(part1.map(r => r.department));
+      renderChart('chart-dept', 'doughnut', Object.keys(deptCounts), Object.values(deptCounts), 'Responses', {
+        plugins: { legend: { position: 'right', labels: { boxWidth: 10, font: { size: 10 } } } }
+      });
+
+      const personaCounts = countBy(part1.map(r => r.persona));
+      renderChart('chart-persona', 'doughnut', Object.keys(personaCounts), Object.values(personaCounts), 'Responses', {
+        plugins: { legend: { position: 'right', labels: { boxWidth: 10, font: { size: 10 } } } }
+      });
+
+      const toolCounts = countBy(part1.flatMap(r => r.tools || []));
+      const topTool = Object.entries(toolCounts).sort((a, b) => b[1] - a[1])[0];
+      document.getElementById('kpi-top-tool').innerText = topTool ? topTool[0] : '—';
+      renderChart('chart-tools', 'bar', Object.keys(toolCounts), Object.values(toolCounts), 'Votes', {
+        indexAxis: 'y',
+        plugins: { legend: { display: false } },
+        scales: { x: { beginAtZero: true, ticks: { stepSize: 1 } } }
+      });
+
+      const taskLabels = surveyConfig.tasks;
+      const taskAvgs = taskLabels.map(t => avg(part1.map(r => r.taskRatings?.[t]).filter(v => typeof v === 'number')));
+      const maxIdx = taskAvgs.indexOf(Math.max(...taskAvgs, 0));
+      document.getElementById('kpi-top-pain').innerText = (part1.length && taskAvgs[maxIdx] > 0) ? taskLabels[maxIdx] : '—';
+      renderChart('chart-pain', 'bar', taskLabels, taskAvgs, 'Avg Pain (1-5)', {
+        indexAxis: 'y',
+        plugins: { legend: { display: false } },
+        scales: { x: { min: 0, max: 5 } }
+      });
+
+      const agreeLabels = surveyConfig.agreements.map(q => q.length > 42 ? q.slice(0, 42) + '…' : q);
+      const agreeAvgs = surveyConfig.agreements.map(q => avg(part1.map(r => r.agreements?.[q]).filter(v => typeof v === 'number')));
+      renderChart('chart-agreement', 'bar', agreeLabels, agreeAvgs, 'Avg Score (1-5)', {
+        plugins: { legend: { display: false } },
+        scales: { y: { min: 0, max: 5 } }
+      });
+
+      const supCounts = countBy(part1.flatMap(r => r.support || []));
+      renderChart('chart-support', 'bar', Object.keys(supCounts).map(s => s.length > 35 ? s.slice(0, 35) + '…' : s), Object.values(supCounts), 'Votes', {
+        indexAxis: 'y',
+        plugins: { legend: { display: false } },
+        scales: { x: { beginAtZero: true, ticks: { stepSize: 1 } } }
+      });
+
+      renderWordCloud('word-cloud-box', part1);
+      renderComments('comments-feed', part1, r => r.persona || '');
+
+      // ---------- PART 2 ----------
+      document.getElementById('s2-kpi-total').innerText = part2.length;
+
+      const stageCounts = countBy(part2.map(r => r.priorityStage));
+      const topStage = Object.entries(stageCounts).sort((a, b) => b[1] - a[1])[0];
+      document.getElementById('s2-kpi-top-stage').innerText = topStage ? topStage[0] : '—';
+      renderChart('chart-s2-stage', 'doughnut', Object.keys(stageCounts), Object.values(stageCounts), 'Votes', {
+        plugins: { legend: { position: 'right', labels: { boxWidth: 10, font: { size: 10 } } } }
+      });
+
+      const stanceCounts = countBy(part2.map(r => r.stance));
+      renderChart('chart-s2-stance', 'doughnut', Object.keys(stanceCounts), Object.values(stanceCounts), 'Votes', {
+        plugins: { legend: { position: 'right', labels: { boxWidth: 10, font: { size: 10 } } } }
+      });
+
+      const appTitles = S2_APPLICATIONS.map(a => a.title);
+      const appAvgs = appTitles.map(t => avg(part2.map(r => r.appRatings?.[t]).filter(v => typeof v === 'number')));
+      const topAppIdx = appAvgs.indexOf(Math.max(...appAvgs, 0));
+      document.getElementById('s2-kpi-top-app').innerText = (part2.length && appAvgs[topAppIdx] > 0) ? appTitles[topAppIdx] : '—';
+      renderChart('chart-s2-apps', 'bar', appTitles.map(t => t.length > 34 ? t.slice(0, 34) + '…' : t), appAvgs, 'Avg Impact (1-5)', {
+        indexAxis: 'y',
+        plugins: { legend: { display: false } },
+        scales: { x: { min: 0, max: 5 } }
+      });
+
+      const s2ToolCounts = countBy(part2.flatMap(r => r.tools || []));
+      renderChart('chart-s2-tools', 'bar', Object.keys(s2ToolCounts), Object.values(s2ToolCounts), 'Votes', {
+        indexAxis: 'y',
+        plugins: { legend: { display: false } },
+        scales: { x: { beginAtZero: true, ticks: { stepSize: 1 } } }
+      });
+
+      renderWordCloud('s2-word-cloud-box', part2);
+      renderComments('s2-comments-feed', part2, r => r.stance || '');
+    }
+
+    function renderWordCloud(elId, list) {
+      const wordCounts = {};
+      list.forEach(r => {
+        if (!r.keyword) return;
+        r.keyword.split(/[,;/]+/).map(w => w.trim()).filter(Boolean).forEach(w => {
+          const key = w.charAt(0).toUpperCase() + w.slice(1).toLowerCase();
+          wordCounts[key] = (wordCounts[key] || 0) + 1;
+        });
+      });
+      const box = document.getElementById(elId);
+      const entries = Object.entries(wordCounts).sort((a, b) => b[1] - a[1]);
+      if (entries.length === 0) {
+        box.innerHTML = `<span class="text-xs text-slate-400">No keywords submitted yet.</span>`;
+      } else {
+        box.innerHTML = entries.map(([word, count], idx) => {
+          const size = Math.min(28, 13 + count * 4);
+          const color = PALETTE[idx % PALETTE.length];
+          return `<span style="font-size:${size}px; color:${color};" class="font-extrabold px-3 py-1.5 rounded-2xl bg-white border border-slate-200 shadow-sm">${escapeHTML(word)} <sup class="text-[10px] opacity-70">${count}</sup></span>`;
+        }).join('');
+      }
+    }
+
+    function renderComments(elId, list, tagFn) {
+      const feed = document.getElementById(elId);
+      const comments = list.filter(r => r.comment).slice().reverse();
+      if (comments.length === 0) {
+        feed.innerHTML = `<p class="text-xs text-slate-400">No ideas or comments yet.</p>`;
+      } else {
+        feed.innerHTML = comments.map(r => `
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+            <p class="text-slate-800 leading-relaxed">"${escapeHTML(r.comment)}"</p>
+            <div class="mt-2 flex items-center justify-between text-[11px] text-slate-500">
+              <span class="font-semibold text-indigo-700">${escapeHTML(r.department)}</span>
+              <span>${escapeHTML(tagFn(r))}</span>
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    function renderChart(id, type, labels, data, label, extraOptions = {}) {
+      const ctx = document.getElementById(id);
+      if (!ctx) return;
+      if (charts[id]) charts[id].destroy();
+      charts[id] = new Chart(ctx, {
+        type,
+        data: {
+          labels,
+          datasets: [{
+            label,
+            data,
+            backgroundColor: PALETTE,
+            borderRadius: type === 'bar' ? 8 : 0,
+            borderWidth: type === 'doughnut' ? 2 : 0,
+            borderColor: '#ffffff'
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          ...extraOptions
+        }
+      });
+    }
+
+    // =========================================================================
+    // QR CODE
+    // =========================================================================
+    function generateQR() {
+      const box = document.getElementById('qrcode-box');
+      box.innerHTML = '';
+      const base = window.location.href.split('?')[0];
+      const url = currentLivePart === 2 ? `${base}?part=2` : base;
+      document.getElementById('qr-url-label').innerText = url;
+      new QRCode(box, {
+        text: url,
+        width: 156,
+        height: 156,
+        colorDark: '#0f172a',
+        colorLight: '#ffffff',
+        correctLevel: QRCode.CorrectLevel.H
+      });
+    }
+
+    function copyShareUrl() {
+      const base = window.location.href.split('?')[0];
+      const url = currentLivePart === 2 ? `${base}?part=2` : base;
+      navigator.clipboard.writeText(url).then(() => showToast('Link copied!'));
+    }
+
+    // =========================================================================
+    // NO-CODE EDITOR (PART 1 QUESTIONS)
+    // =========================================================================
+    const EDITOR_SECTIONS = [
+      { key: 'warmup', title: 'Warm-Up AI-Generated Questions', icon: 'fa-sparkles text-sky-600' },
+      { key: 'departments', title: 'Departments', icon: 'fa-building-columns text-indigo-600' },
+      { key: 'tools', title: 'AI Tools', icon: 'fa-toolbox text-teal-600' },
+      { key: 'personas', title: 'AI Lab Personas', icon: 'fa-masks-theater text-amber-600' },
+      { key: 'tasks', title: 'Lab Prep Tasks (1–5)', icon: 'fa-list-check text-rose-600' },
+      { key: 'agreements', title: 'Agreement Statements (1–5)', icon: 'fa-scale-balanced text-indigo-600' },
+      { key: 'support', title: 'Support Options', icon: 'fa-handshake-angle text-teal-600' }
+    ];
+
+    function renderEditor() {
+      const grid = document.getElementById('editor-grid');
+      grid.innerHTML = EDITOR_SECTIONS.map(sec => `
+        <div class="card-white rounded-2xl p-5 flex flex-col justify-between space-y-4">
+          <div>
+            <h3 class="text-sm font-bold text-slate-900 mb-3 flex items-center gap-2">
+              <i class="fa-solid ${sec.icon}"></i> ${sec.title}
+            </h3>
+            <div class="space-y-2 max-h-56 overflow-y-auto pr-1">
+              ${surveyConfig[sec.key].map((item, idx) => `
+                <div class="flex items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs text-slate-700">
+                  <span class="truncate">${escapeHTML(item)}</span>
+                  <button onclick="removeItem('${sec.key}', ${idx})" class="text-slate-400 hover:text-rose-600 shrink-0" title="Remove">
+                    <i class="fa-solid fa-xmark"></i>
+                  </button>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+          <div class="flex gap-2">
+            <input type="text" id="add-${sec.key}" placeholder="Add new item..."
+                   class="flex-grow bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                   onkeydown="if(event.key==='Enter'){event.preventDefault(); addItem('${sec.key}');}" />
+            <button onclick="addItem('${sec.key}')" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition">
+              <i class="fa-solid fa-plus"></i>
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function addItem(key) {
+      const input = document.getElementById(`add-${key}`);
+      const val = input.value.trim();
+      if (!val) return;
+      surveyConfig[key].push(val);
+      localStorage.setItem(STORAGE_CONFIG_KEY, JSON.stringify(surveyConfig));
+      input.value = '';
+      renderEditor();
+      renderSurveyForm();
+      renderS2Form();
+      showToast('Item added!');
+    }
+
+    function removeItem(key, idx) {
+      surveyConfig[key].splice(idx, 1);
+      localStorage.setItem(STORAGE_CONFIG_KEY, JSON.stringify(surveyConfig));
+      renderEditor();
+      renderSurveyForm();
+      renderS2Form();
+      showToast('Item removed.');
+    }
+
+    function resetConfigToDefault() {
+      surveyConfig = structuredClone(DEFAULT_CONFIG);
+      localStorage.setItem(STORAGE_CONFIG_KEY, JSON.stringify(surveyConfig));
+      renderEditor();
+      renderSurveyForm();
+      renderS2Form();
+      showToast('Default questions restored.');
+    }
+
+    function resetResponses() {
+      responses = [];
+      localStorage.setItem(STORAGE_RESP_KEY, JSON.stringify(responses));
+      renderDashboard();
+      showToast('All local responses cleared.');
+    }
+
+    // =========================================================================
+    // CSV EXPORT (PART 1 OR PART 2)
+    // =========================================================================
+    function exportCSV() {
+      const list = currentLivePart === 2 ? responses.filter(r => r.part === 2) : responses.filter(r => r.part !== 2);
+      if (list.length === 0) {
+        showToast('No responses to export for this part.');
+        return;
+      }
+      let headers, rows, filename;
+      if (currentLivePart === 2) {
+        headers = ['Timestamp', 'Department', 'Priority Stage', 'Tools', 'Stance', 'Pilots', 'Keyword', 'Comment'];
+        rows = list.map(r => [
+          new Date(r.timestamp).toISOString(),
+          r.department,
+          r.priorityStage || '',
+          (r.tools || []).join('; '),
+          r.stance || '',
+          (r.pilots || []).join('; '),
+          r.keyword || '',
+          (r.comment || '').replace(/\n/g, ' ')
+        ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(','));
+        filename = 'aus_ai_labs_part2_students.csv';
+      } else {
+        headers = ['Timestamp', 'Department', 'Persona', 'Tools', 'Support', 'Keyword', 'Comment'];
+        rows = list.map(r => [
+          new Date(r.timestamp).toISOString(),
+          r.department,
+          r.persona || '',
+          (r.tools || []).join('; '),
+          (r.support || []).join('; '),
+          r.keyword || '',
+          (r.comment || '').replace(/\n/g, ' ')
+        ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(','));
+        filename = 'aus_ai_labs_part1_prep.csv';
+      }
+      const csv = [headers.join(','), ...rows].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = filename;
+      link.click();
+      showToast('CSV exported!');
+    }
+
+    // =========================================================================
+    // FIREBASE CLOUD SYNC (HARDCODED FOR ALL DEVICES)
+    // =========================================================================
+    function openSyncModal() {
+      document.getElementById('sync-modal').classList.remove('hidden');
+    }
+    function closeSyncModal() {
+      document.getElementById('sync-modal').classList.add('hidden');
+    }
+    function initFirebaseFromStorage() {
+      const cfg = {
+        apiKey: "AIzaSyBHlqujTHNWiE4ljvAZFSndiTwTzDSXjwA",
+        authDomain: "airetreat-poll-live.firebaseapp.com",
+        projectId: "airetreat-poll-live",
+        storageBucket: "airetreat-poll-live.firebasestorage.app",
+        messagingSenderId: "709295224146",
+        appId: "1:709295224146:web:1dcb41a56fba5e68b7768b"
+      };
+      try {
+        if (!firebase.apps.length) firebase.initializeApp(cfg);
+        db = firebase.firestore();
+        document.getElementById('sync-dot').className = 'w-2 h-2 rounded-full bg-emerald-500 animate-pulse';
+        document.getElementById('sync-label').innerText = 'Live Cloud';
+        db.collection('aus_ai_labs_responses').orderBy('timestamp', 'asc').onSnapshot(snap => {
+          responses = snap.docs.map(d => d.data());
+          renderDashboard();
+        });
+      } catch (e) {
+        console.warn('Firebase init failed:', e);
+      }
+    }
+
+    // =========================================================================
+    // HELPERS
+    // =========================================================================
+    function countBy(arr) {
+      return arr.reduce((acc, v) => { if (v) acc[v] = (acc[v] || 0) + 1; return acc; }, {});
+    }
+    function avg(arr) {
+      if (!arr.length) return 0;
+      return Number((arr.reduce((a, b) => a + b, 0) / arr.length).toFixed(2));
+    }
+    function escapeHTML(str) {
+      return String(str).replace(/[&<>'"]/g, t => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[t]));
+    }
+    function escapeAttr(str) { return escapeHTML(str); }
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').innerText = msg;
+      toast.classList.remove('opacity-0', 'pointer-events-none');
+      setTimeout(() => toast.classList.add('opacity-0', 'pointer-events-none'), 2400);
+    }
+  </script>
+</body>
+</html>
+
